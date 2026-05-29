@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Premium foreign trading platform with live portfolios, transactions, and unified customer ticketing.">
+  <title>Apex Global | Premium Forex & Support Desk</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Ambient Glows -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Notification Banner -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- AUTH SECTION -->
+  <section id="auth-section" class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo">
+          <span class="logo-icon">✦</span>
+          <h2>Apex Global</h2>
+        </div>
+        <p>Institutional Grade Foreign Exchange Platform</p>
+      </div>
+
+      <div class="tabs">
+        <button id="tab-login" class="tab-btn active">Sign In</button>
+        <button id="tab-register" class="tab-btn">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <div class="input-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" placeholder="e.g. trader123" required>
+        </div>
+        <div class="input-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Authenticate Securely</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form">
+        <div class="input-group">
+          <label for="register-username">Choose Username</label>
+          <input type="text" id="register-username" placeholder="e.g. trader123" required>
+        </div>
+        <div class="input-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Establish Secure Wallet</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SECTION -->
+  <section id="dashboard-section" class="dashboard-container hidden">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">✦</span>
+        <span>Apex Global</span>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-target="panel-market">
+          <span class="nav-icon">📊</span> Market Desk
+        </button>
+        <button class="nav-item" data-target="panel-portfolio">
+          <span class="nav-icon">💼</span> Wallet & Portfolio
+        </button>
+        <button class="nav-item" data-target="panel-trade">
+          <span class="nav-icon">🔄</span> Instant Swap
+        </button>
+        <button class="nav-item" data-target="panel-support">
+          <span class="nav-icon">🎫</span> Support Tickets
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-avatar">👤</div>
+          <div class="user-info">
+            <span id="user-display-name" class="username">Trader</span>
+            <span class="status-indicator">Online</span>
+          </div>
+        </div>
+        <button id="btn-logout" class="btn btn-logout">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="content-header">
+        <h1 id="page-title">Market Desk</h1>
+        <div class="header-actions">
+          <div class="live-status">
+            <span class="live-dot animate-pulse"></span> Live Market Feed
+          </div>
+        </div>
+      </header>
+
+      <!-- Panel: Market Desk -->
+      <div id="panel-market" class="dashboard-panel active">
+        <!-- Currency Grid Summary -->
+        <div class="rates-ticker-grid" id="market-rates-grid">
+          <!-- Dynamically populated via JS -->
+        </div>
+
+        <div class="main-grid">
+          <!-- Chart Card -->
+          <div class="card chart-card span-8">
+            <div class="card-header">
+              <h3>Live Interactive Exchange Rate Chart</h3>
+              <div class="chart-controls">
+                <select id="chart-currency-select" class="custom-select">
+                  <option value="EUR">EUR / USD</option>
+                  <option value="GBP">GBP / USD</option>
+                  <option value="JPY">JPY / USD</option>
+                  <option value="AUD">AUD / USD</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <svg id="live-chart-svg" viewBox="0 0 600 300" preserveAspectRatio="none">
+                  <!-- Dynamic SVG Chart path rendered by JS -->
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions / Live Conversion Calculator -->
+          <div class="card calc-card span-4">
+            <div class="card-header">
+              <h3>Quick Conversion calculator</h3>
+            </div>
+            <div class="card-body">
+              <div class="calc-box">
+                <div class="input-row">
+                  <input type="number" id="calc-amount" value="1000" min="1">
+                  <select id="calc-from" class="currency-select">
+                    <option value="USD" selected>USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="JPY">JPY</option>
+                    <option value="AUD">AUD</option>
+                  </select>
+                </div>
+                <div class="swap-icon-container">
+                  <span>↓</span>
+                </div>
+                <div class="input-row">
+                  <input type="text" id="calc-result" readonly placeholder="Result">
+                  <select id="calc-to" class="currency-select">
+                    <option value="USD">USD</option>
+                    <option value="EUR" selected>EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="JPY">JPY</option>
+                    <option value="AUD">AUD</option>
+                  </select>
+                </div>
+                <div class="conversion-rate-info">
+                  Rate: <span id="calc-rate-display">...</span>
+                </div>
+                <button id="btn-calc-trade" class="btn btn-primary w-full mt-4">Swap Instantly</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Portfolio -->
+      <div id="panel-portfolio" class="dashboard-panel">
+        <div class="portfolio-summary-card">
+          <div class="summary-details">
+            <span class="label">Total Est. Balance (USD)</span>
+            <h2 id="total-balance-usd">$10,000.00</h2>
+          </div>
+        </div>
+
+        <h3 class="section-title">Fiat Wallets</h3>
+        <div class="wallet-grid" id="wallet-balances-grid">
+          <!-- Wallet balances filled dynamically -->
+        </div>
+
+        <h3 class="section-title mt-8">Recent Trade History & Tickets</h3>
+        <div class="card">
+          <div class="card-body p-0">
+            <div class="table-container">
+              <table class="transaction-table">
+                <thead>
+                  <tr>
+                    <th>Ticket ID</th>
+                    <th>Date / Time</th>
+                    <th>Pair</th>
+                    <th>Amount Sold</th>
+                    <th>Amount Received</th>
+                    <th>Rate</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="trade-history-table-body">
+                  <!-- Filled via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Instant Swap Trade -->
+      <div id="panel-trade" class="dashboard-panel">
+        <div class="swap-workspace-container">
+          <div class="swap-main-card">
+            <h3>Foreign Exchange Trading Desk</h3>
+            <p class="subtitle">Execute high-speed multi-currency swaps instantly below.</p>
+            
+            <div class="swap-form">
+              <div class="currency-panel">
+                <label>Sell Amount</label>
+                <div class="input-wrapper">
+                  <input type="number" id="trade-amount" value="500" min="1" step="any">
+                  <select id="trade-from-currency">
+                    <option value="USD" selected>USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="JPY">JPY</option>
+                    <option value="AUD">AUD</option>
+                  </select>
+                </div>
+                <small class="available-balance">Available: <span id="available-sell-bal">$10,000.00</span></small>
+              </div>
+
+              <div class="swap-arrow-button" id="btn-reverse-swap-currencies">
+                ⇆
+              </div>
+
+              <div class="currency-panel">
+                <label>Estimate Received</label>
+                <div class="input-wrapper">
+                  <input type="number" id="trade-receive-est" readonly placeholder="0.00">
+                  <select id="trade-to-currency">
+                    <option value="USD">USD</option>
+                    <option value="EUR" selected>EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="JPY">JPY</option>
+                    <option value="AUD">AUD</option>
+                  </select>
+                </div>
+                <small class="available-balance">Available: <span id="available-buy-bal">$0.00</span></small>
+              </div>
+
+              <div class="pricing-breakdown">
+                <div class="pricing-row">
+                  <span>Exchange Rate</span>
+                  <span id="trade-rate-summary">Calculating...</span>
+                </div>
+                <div class="pricing-row">
+                  <span>Network Processing Fee</span>
+                  <span class="highlight">FREE (Promo)</span>
+                </div>
+              </div>
+
+              <button id="btn-submit-trade" class="btn btn-trade w-full">Execute FX Order & Grant Ticket</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Support Desk Tickets -->
+      <div id="panel-support" class="dashboard-panel">
+        <div class="main-grid">
+          <!-- Submit Ticket Card -->
+          <div class="card span-5">
+            <div class="card-header">
+              <h3>Create Support Desk Ticket</h3>
+            </div>
+            <div class="card-body">
+              <form id="support-ticket-form">
+                <div class="input-group">
+                  <label for="ticket-category">Query Category</label>
+                  <select id="ticket-category" class="custom-select w-full" required>
+                    <option value="Trade Execution Delay">Trade Execution Delay</option>
+                    <option value="Wallet Balance Discrepancy">Wallet Balance Discrepancy</option>
+                    <option value="Exchange Rate Dispute">Exchange Rate Dispute</option>
+                    <option value="Other / General Query">Other / General Query</option>
+                  </select>
+                </div>
+
+                <div class="input-group">
+                  <label for="ticket-subject">Subject</label>
+                  <input type="text" id="ticket-subject" placeholder="Summarize your issue..." required>
+                </div>
+
+                <div class="input-group">
+                  <label for="ticket-assoc-id">Associated Trade ID (Optional)</label>
+                  <input type="text" id="ticket-assoc-id" placeholder="TXN-XXXXXX">
+                </div>
+
+                <div class="input-group">
+                  <label for="ticket-message">Detailed Explanation</label>
+                  <textarea id="ticket-message" rows="5" placeholder="Provide fully detailed context..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full">Submit Support Ticket</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Existing Tickets Card -->
+          <div class="card span-7">
+            <div class="card-header">
+              <h3>Your Support Tickets</h3>
+            </div>
+            <div class="card-body">
+              <div class="tickets-list" id="tickets-list-container">
+                <!-- Dynamically populated tickets -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- TRANSACTION / TRADE TICKET MODAL -->
+  <div id="ticket-modal" class="modal hidden">
+    <div class="modal-backdrop" id="modal-close-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Official Trading & Session Ticket</h2>
+        <button class="btn-close" id="btn-close-modal">×</button>
+      </div>
+      <div class="modal-body" id="modal-ticket-details">
+        <!-- Rendered Ticket Layout -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="window.print()">Print Receipt</button>
+        <button class="btn btn-primary" id="btn-modal-done">Acknowledge</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKET DETAILS MODAL FOR SUPPORT DESK -->
+  <div id="support-modal" class="modal hidden">
+    <div class="modal-backdrop" id="support-modal-close-backdrop"></div>
+    <div class="modal-content large">
+      <div class="modal-header">
+        <h2 id="support-modal-title">Support Ticket Discussion</h2>
+        <button class="btn-close" id="btn-close-support-modal">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="support-ticket-thread-info" class="ticket-meta-info">
+          <!-- Ticket details -->
+        </div>
+        <div class="chat-thread" id="support-chat-thread">
+          <!-- Thread replies -->
+        </div>
+        <form id="support-reply-form" class="reply-box">
+          <input type="text" id="support-reply-message" placeholder="Type a response..." required>
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
