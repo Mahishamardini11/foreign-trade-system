@@ -291,8 +291,12 @@ function renderLiveChart(curr) {
   liveChartSvg.innerHTML = `
     <defs>
       <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="var(--color-primary)" stop-opacity="0.4"/>
+        <stop offset="0%" stop-color="var(--color-primary)" stop-opacity="0.3"/>
         <stop offset="100%" stop-color="var(--color-primary)" stop-opacity="0.0"/>
+      </linearGradient>
+      <linearGradient id="chart-stroke-gradient" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="var(--color-primary)"/>
+        <stop offset="100%" stop-color="var(--color-accent)"/>
       </linearGradient>
     </defs>
     
